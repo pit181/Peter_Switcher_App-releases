@@ -1,0 +1,24 @@
+# Creates the public GitHub Release that the Boiler Sun app's updater reads.
+# A release script pushes incoming/ (signed APK, version.json, release body) here.
+name: Publish release
+
+on:
+  push:
+    paths: ["incoming/version.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd incoming
+          code=$(jq -r .versionCode version.json); name=$(jq -r .versionName version.json)
+          tag="v$name-b$code"
+          if gh release view "$tag" >/dev/null 2>&1; then echo "$tag already published"; exit 0; fi
+          gh release create "$tag" *.apk version.json -t "Boiler Sun $name ($code)" -F body.md --latest
