@@ -1,8 +1,8 @@
 {
- "versionCode": 14,
- "versionName": "0.2.2",
- "apk": "boiler-sun-14.apk",
- "sha256": "4788d74ed7ed24404bd96728e84c815c660bea7e19af8fd274d233f90029c7b5",
- "whatsNew": "What's new in 0.2.2:\n- The default weather location is now a general one. Check your own location on the Weather screen.\n",
+ "versionCode": 15,
+ "versionName": "0.2.3",
+ "apk": "boiler-sun-15.apk",
+ "sha256": "2887769e52fbb10c2648a6463ef0d013c54dda9cc72fdaa2233ef24dfd05becb",
+ "whatsNew": "What's new in 0.2.3:\n- The in-app updater now verifies the downloaded APK's SHA-256 against version.json before offering Install; a mismatch (or a missing hash) refuses the update and deletes the file.\n",
  "build": "local"
 }
